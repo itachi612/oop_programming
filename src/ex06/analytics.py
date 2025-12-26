@@ -22,34 +22,37 @@ class Research():
         logging.info('Файл найден все норм')
 
     
-    def __check_head(self, to_list):
-        if (to_list[0][0]).isdigit():
-                logging.info('Заголовка нет')
-                return False
-        logging.info('Заголовок есть')
-        return True
+    def __check_head(self, file):
+        check = (file.readline()).strip().split(',')
+        if len(check) != 2 or check[0].isdigit() or check[1].isdigit():
+            logging.info(f'Не правильный формат заголовка')
+            raise ValueError('Не правильный формат заголовка')
+        logging.info('Заголовок правильный')
     
 
+    def __check_values(self, file):
+        lines = file.readlines()
+        l = []
+        for line in lines:
+            raw = line.strip().split(',')
+            if not (raw in [['0', '1'], ['1', '0']]):
+                raise ValueError('Не правильный формат значений')
+            l.append([int(raw[0]), int(raw[1])])
+        logging.info(f'Правильный формат значений')
+        return l
+
     def file_reader(self, has_header = True):
-        try:
-            self.__check_file()
-            l = []
+        
+        self.__check_file()
 
-            with open(self.path, 'r') as f:
-                lines = f.readlines()
-                
-                
-                if has_header and self.__check_head([lines[0].strip().split(',')]):
-                    lines = lines[1:]
+        with open(self.path, 'r') as f:
+            if has_header:
+                self.__check_head
 
-                for line in lines:
-                    raw = line.strip().split(',')
-                    l.append([int(raw[0]), int(raw[1])])
-            logging.info(f'Файл прочитан, содержаение: {l}')
-            return l
-        except Exception as e:
-            print(e)
-
+            content = self.__check_values
+            logging.info(f'Файл прочитан, содержаение: {content}')
+            return content     
+                    
 
     def send_to_tg(self, token, chat_id, message):
         url = f"https://api.telegram.org/bot{token}/sendMessage?chat_id={chat_id}&text={message}"
@@ -76,18 +79,17 @@ class Research():
         def fractions(self):
             total = self.heads + self.tails
             logging.info(f'Получившиеся соотношения:{self.heads / total}, {self.tails / total}, всего: {total}')
-            return self.heads / total , self.tails / total 
+            return round(self.heads / total,4) , round(self.tails / total,4) 
 
-class Analytics(Research):
+class Analytics(Research.Calculations):
     def predict_random(self, digit):
         
         random_list = []
-        for i in range(digit):
-            rand = randint(0,1)
-            if rand == 0:
-                random_list.append([0, 1])
-            else:
+        for _ in range(digit):
+            if randint(0, 1):
                 random_list.append([1, 0])
+            else:
+                random_list.append([0, 1])
         
         logging.info(f'Random_list = {random_list}')
         return random_list
@@ -100,14 +102,3 @@ class Analytics(Research):
         with open(f'{file_name}.{format}', 'w') as f:
             f.write(data)
         logging.info('Файл записан')
-
-    def check_list(self, random_list):
-        heads = 0
-        tails = 0
-        for element in random_list:
-            if element[0] == 0:
-                tails += 1
-            else:
-                heads += 1
-        logging.info(f'Check_list получил следующее {heads} {tails}')
-        return heads, tails
