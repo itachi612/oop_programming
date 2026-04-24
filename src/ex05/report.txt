@@ -1,5 +1,5 @@
-We made 70 observations by tossing
- a coin: 40 were tails and 30 were 
- heads. The probabilities are 57.0% and 43.0%, 
+We made 48 observations by tossing
+ a coin: 21 were tails and 27 were 
+ heads. The probabilities are 44.0% and 56.0%, 
  respectively. Our forecast is that the next three 
  observations will be: 3 tail and two 0 heads.

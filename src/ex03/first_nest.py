@@ -64,7 +64,7 @@ def main(path):
 
         print(data)
         print(heads, tails)
-        print(round(frac[0], 4), round(frac[1], 4))
+        print(round(frac[0], 5), round(frac[1], 5))
 
     except Exception as e:
             print(e)
